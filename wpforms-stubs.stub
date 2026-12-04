@@ -13342,18 +13342,21 @@ namespace {
      * child key (e.g. `'token' => [ 'value' => 'secret' ]`) does not slip through.
      * Empty values are left as they are — redacting them would wrongly suggest that a credential
      * is configured.
+     * The submitted values of sensitive fields, such as Password, are redacted too, by `Redact::redact_sensitive_fields()`.
      *
      * Arrays and objects are copied, never redacted in place, so the caller keeps its own data intact.
      * Objects are traversed through their accessible properties only: a credential kept in a private
      * or protected property is out of reach and is still printed by `print_r()`.
      *
      * @since 2.0.1
+     * @since 2.0.5.3 Added the $form_id parameter.
      *
-     * @param mixed $data Data to redact. Arrays and objects are traversed, any other type is returned as it is.
+     * @param mixed $data    Data to redact. Arrays and objects are traversed, any other type is returned as it is.
+     * @param int   $form_id ID of the form the data belongs to, to find the sensitive fields of a raw submission.
      *
      * @return mixed Data with sensitive values replaced by `[redacted]`.
      */
-    function wpforms_debug_redact_sensitive_data($data)
+    function wpforms_debug_redact_sensitive_data($data, int $form_id = 0)
     {
     }
     /**
