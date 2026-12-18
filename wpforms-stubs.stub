@@ -8724,6 +8724,14 @@ namespace WPForms\Lite\SetupWizard {
          */
         private const NONCE_ACTION = 'wpforms_setup_wizard_screen';
         /**
+         * Hosted wizard refusal for a site URL it cannot reach from the internet.
+         *
+         * @since 2.0.6
+         *
+         * @var string
+         */
+        private const ERROR_BLOCKED_HOST = 'api.start_session.blocked_host';
+        /**
          * Register hooks.
          *
          * @since 2.0.1
@@ -8751,6 +8759,18 @@ namespace WPForms\Lite\SetupWizard {
          * @since 2.0.1
          */
         public function handle_update(): void
+        {
+        }
+        /**
+         * Get the banner message for a hosted wizard session that failed to start.
+         *
+         * @since 2.0.6
+         *
+         * @param WP_Error $error Session start failure.
+         *
+         * @return string
+         */
+        private function get_session_failure_message(\WP_Error $error): string
         {
         }
         /**
@@ -14717,6 +14737,21 @@ namespace {
      * @return string Lowercase language tag, or an empty string when the request carries none.
      */
     function wpforms_get_visitor_language(): string
+    {
+    }
+    /**
+     * Get the pattern a language tag such as `pt-BR` or `es-419` matches.
+     *
+     * A tag is a two or three letter language, an optional four-letter script and an optional
+     * region: letters like `BR`, or the UN M49 digits browsers send for `es-419`. Any further
+     * subtag still matches, so the tag is recognised, but is not captured.
+     *
+     * @since 2.0.6
+     *
+     * @return string Regular expression body with no delimiters or anchors, matched case-insensitively,
+     *                capturing the language, the script and the region.
+     */
+    function wpforms_get_language_tag_pattern(): string
     {
     }
     /**
